@@ -34,3 +34,16 @@ npm test
 ```
 
 MIT — Pixel Journey
+
+
+## C++ Smart Contract (`contracts/src/px_tax_burn_treasury.cpp`)
+
+This repository now includes a compiling Antelope / WAX C++17 contract (`px_tax_burn_treasury`) built deterministically in CI via `waxteam/cdt:v5.0.3wax02-v4.1.0`.
+
+- **Status**: Educational mechanics example — not deployed on WAX mainnet and not audited. Makes no claims about token value or market outcomes.
+- **Exact conservation**: `tax = floor(gross * tax_bps / 10000)`, `burn = floor(tax * burn_share_bps / 10000)`, `treasury = tax - burn`, `net = gross - tax`, asserting `burn + treasury + net == gross` and decrementing `supply` by `burn`.
+
+### Read More
+
+- [WAX Developer Docs — Smart Contracts](https://docs.wax.io/build/dapp-development/smart-contract-quickstart/)
+- [Antelope Asset & Multi-Index Docs](https://docs.antelope.io/)
